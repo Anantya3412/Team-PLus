@@ -1,0 +1,15 @@
+name: TeamsPlus
+version: 1.0.0
+main: com.teamsplus.TeamsPlus
+api-version: '1.21.11'
+author: TeamsPlus
+description: Simple SMP teams plugin with shared homes, warps, echest and team colours.
+commands:
+  team:
+    description: Main Teams+ command
+    usage: /team
+    aliases: [teams]
+permissions:
+  teamsplus.admin:
+    description: Admin access to Teams+
+    default: op

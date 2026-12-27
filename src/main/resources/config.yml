@@ -1,0 +1,9 @@
+teams:
+  max-members: 5
+  max-warps: 4
+  echest:
+    rows: 3
+  team-color:
+    enabled: true
+    tab: true
+    nametag: true
