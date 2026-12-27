@@ -1,0 +1,36 @@
+
+name: Build TeamsPlus
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Grant Execute Permission
+        run: chmod +x gradlew
+
+      - name: Build Plugin
+        run: ./gradlew clean build
+
+      - name: Upload TeamsPlus JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: TeamsPlus-1.0.0
+          path: build/libs/*.jar
